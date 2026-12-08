@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kivo</title>
+<meta name="claude:search" content="Kivo, vitrine de ofertas para afiliados: uma página com cartões de produtos, filtro por categoria e busca, cada produto com preço e botão que leva ao link de afiliado. Visual limpo em azul-petróleo e amarelo. Também conhecida como loja de achadinhos, página de indicações ou site de comissão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f5f8f7; --surface:#ffffff; --ink:#10282b; --muted:#506466; --line:#d6e2e0;
+  --brand:#0b5c63; --brand-ink:#ffffff; --accent:#ffbf1f; --accent-ink:#2a1f00; --ok:#0b7a4b;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1a1c; --surface:#142629; --ink:#e8f1f0; --muted:#9ab3b4; --line:#26403f;
+    --brand:#46b8c0; --brand-ink:#04282b; --accent:#ffc83d; --accent-ink:#2a1f00; --ok:#5fd09a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1a1c; --surface:#142629; --ink:#e8f1f0; --muted:#9ab3b4; --line:#26403f;
+  --brand:#46b8c0; --brand-ink:#04282b; --accent:#ffc83d; --accent-ink:#2a1f00; --ok:#5fd09a;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none}
+.nav-link{font-weight:600;text-decoration:none;color:var(--brand);font-size:.95rem}
+
+.hero{padding:36px 0 28px}
+.hero h1{font-size:clamp(2.2rem,6.5vw,4rem);font-weight:800;max-width:15ch;letter-spacing:-.02em}
+.hero p{max-width:52ch;color:var(--muted);font-size:1.1rem;margin:16px 0 22px}
+.search{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 240px;min-width:0;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.chip{padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding:18px 0 40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:150px;display:grid;place-items:center;font-size:3.6rem;position:relative}
+.badge{position:absolute;top:12px;left:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.8rem;padding:3px 9px;border-radius:8px}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:.82rem;color:var(--muted)}
+.card h3{font-size:1.15rem;font-weight:700}
+.desc{color:var(--muted);font-size:.95rem;margin:0}
+.price{margin-top:auto;display:flex;align-items:baseline;gap:8px;padding-top:6px}
+.price strong{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-size:1.5rem;color:var(--ok)}
+.price s{color:var(--muted);font-size:.9rem}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:12px 14px;border-radius:12px;background:var(--brand);color:var(--brand-ink)}
+.btn:hover{filter:brightness(1.08)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+
+.about{border-top:1px solid var(--line);padding:32px 0}
+.about h2{font-size:1.5rem;margin-bottom:10px}
+.about p{max-width:60ch;color:var(--muted);margin:0 0 14px}
+.contact{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:12px 18px;border-radius:12px;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+footer p{max-width:70ch;margin:0 0 8px}
+@media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#topo" id="siteName">Kivo</a>
+    <a class="nav-link" href="#sobre">Sobre</a>
+  </header>
+
+  <section class="hero" id="topo">
+    <h1 id="heroTitle">Achados que valem a compra</h1>
+    <p id="heroText">Reuni aqui produtos que eu realmente indicaria. Escolha uma categoria, compare os preços e clique para ver a oferta na loja oficial.</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+  </section>
+
+  <main>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </main>
+
+  <section class="about" id="sobre">
+    <h2>Quem indica</h2>
+    <p id="aboutText">Sou apaixonado por pesquisar antes de comprar. Cada item desta página foi escolhido por qualidade e preço. Se tiver dúvida sobre algum produto, me chame.</p>
+    <a class="contact" id="contactBtn" href="https://wa.me/5579998005585" target="_blank" rel="noopener">Falar comigo no WhatsApp</a>
+  </section>
+
+  <footer>
+    <p>Transparência: alguns links desta página são de afiliado. Se você comprar por eles, posso receber uma comissão, sem nenhum custo extra para você.</p>
+    <p>Preços e disponibilidade podem mudar a qualquer momento na loja. Confira o valor final antes de comprar.</p>
+  </footer>
+</div>
+
+<script>
+/* ============ EDITE AQUI ============
+   Troque os produtos de exemplo pelos seus.
+   link = seu link de afiliado (Amazon, Shopee, Hotmart, Mercado Livre, etc.)
+   emoji = ícone do produto | cor = cor de fundo do cartão
+   precoAntigo = opcional (mostra o desconto) */
+const CONFIG = {
+  nome: "Kivo",
+  whatsapp: "https://wa.me/5579998005585"
+};
+const PRODUTOS = [
+  {nome:"Fone Bluetooth com cancelamento de ruído", categoria:"Eletrônicos", desc:"Bateria para o dia todo e som limpo para trabalho e treino.", preco:189.90, precoAntigo:299.90, emoji:"🎧", cor:"#cfe8ec", link:"https://exemplo.com/seu-link-1"},
+  {nome:"Garrafa térmica de aço inox 1L", categoria:"Casa", desc:"Mantém a bebida gelada por 24 horas e quente por 12.", preco:79.90, precoAntigo:109.90, emoji:"🧴", cor:"#ffe9b0", link:"https://exemplo.com/seu-link-2"},
+  {nome:"Kit de exercícios com elásticos", categoria:"Fitness", desc:"Cinco níveis de resistência para treinar em casa.", preco:49.90, emoji:"🏋️", cor:"#d9ecd0", link:"https://exemplo.com/seu-link-3"},
+  {nome:"Luminária de mesa recarregável", categoria:"Casa", desc:"Três tons de luz e carregamento por USB-C.", preco:94.00, precoAntigo:129.00, emoji:"💡", cor:"#f6dfd2", link:"https://exemplo.com/seu-link-4"},
+  {nome:"Curso online de finanças pessoais", categoria:"Cursos", desc:"Aprenda a organizar o dinheiro e começar a investir, passo a passo.", preco:97.00, emoji:"📘", cor:"#dcd8f2", link:"https://exemplo.com/seu-link-5"},
+  {nome:"Mochila impermeável para notebook", categoria:"Acessórios", desc:"Compartimento acolchoado e porta USB para carregar o celular.", preco:139.90, precoAntigo:189.90, emoji:"🎒", cor:"#cfe8ec", link:"https://exemplo.com/seu-link-6"}
+];
+/* ============ FIM DA EDIÇÃO ============ */
+
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const grid = document.getElementById("grid"), chips = document.getElementById("chips"), q = document.getElementById("q");
+let cat = "Todos";
+
+document.getElementById("siteName").textContent = CONFIG.nome;
+document.getElementById("contactBtn").href = CONFIG.whatsapp;
+document.title = CONFIG.nome;
+
+const cats = ["Todos", ...new Set(PRODUTOS.map(p => p.categoria))];
+cats.forEach(c => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = c;
+  b.setAttribute("aria-pressed", c === cat);
+  b.onclick = () => { cat = c; [...chips.children].forEach(x => x.setAttribute("aria-pressed", x === b)); render(); };
+  chips.appendChild(b);
+});
+
+function render(){
+  const t = q.value.trim().toLowerCase();
+  const list = PRODUTOS.filter(p => (cat === "Todos" || p.categoria === cat) && (p.nome + " " + p.desc).toLowerCase().includes(t));
+  grid.innerHTML = "";
+  if(!list.length){ grid.innerHTML = '<p class="empty">Nenhum produto encontrado. Tente outra palavra ou categoria.</p>'; return; }
+  list.forEach(p => {
+    const off = p.precoAntigo ? Math.round((1 - p.preco / p.precoAntigo) * 100) : 0;
+    const el = document.createElement("article");
+    el.className = "card";
+    el.innerHTML =
+      '<div class="thumb" style="background:' + p.cor + '" aria-hidden="true">' + (off ? '<span class="badge">-' + off + '%</span>' : '') + p.emoji + '</div>' +
+      '<div class="body"><span class="cat"></span><h3></h3><p class="desc"></p>' +
+      '<div class="price"><strong>' + brl(p.preco) + '</strong>' + (p.precoAntigo ? '<s>' + brl(p.precoAntigo) + '</s>' : '') + '</div>' +
+      '<a class="btn" target="_blank" rel="sponsored noopener">Ver oferta</a></div>';
+    el.querySelector(".cat").textContent = p.categoria;
+    el.querySelector("h3").textContent = p.nome;
+    el.querySelector(".desc").textContent = p.desc;
+    el.querySelector(".btn").href = p.link;
+    grid.appendChild(el);
+  });
+}
+q.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
